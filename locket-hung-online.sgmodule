@@ -1,0 +1,13 @@
+#!name=Locket · Hung Online
+#!desc=LocketGold (online): Gold + Filter Pack + video 60s + camera roll + filter.
+
+[Rule]
+DOMAIN,firebaseremoteconfigrealtime.googleapis.com,REJECT
+
+[Script]
+locket_personal_hdr = type=http-request,pattern=^https?:\/\/(api\.revenuecat\.com|api\.rc-backup\.com|firebaseremoteconfig\.googleapis\.com)\/.+,script-path=https://locket-hung.pages.dev/hdr.js,timeout=60
+locket_personal_gold = type=http-response,pattern=^https?:\/\/(api\.revenuecat\.com|api\.rc-backup\.com)\/.+\/(receipts|subscribers)(\/[^\/?]+)?(\?.*)?$,script-path=https://locket-hung.pages.dev/rc.js,requires-body=true,max-size=-1,timeout=60
+locket_personal_cfg = type=http-response,pattern=^https?:\/\/firebaseremoteconfig\.googleapis\.com\/.+,script-path=https://locket-hung.pages.dev/cfg.js,requires-body=true,max-size=-1,timeout=60
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com, api.rc-backup.com, firebaseremoteconfig.googleapis.com
